@@ -1,0 +1,152 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* FUNDO */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+    color: #111827;
+}
+
+/* TÍTULO */
+h1 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* CARD BASE */
+.times,
+.myAppointments {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    padding: 25px 30px;
+    border-radius: 14px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* SUBTÍTULOS */
+.times h3,
+.myAppointments h3 {
+    margin-bottom: 15px;
+    color: #1f2933;
+    font-weight: 600;
+}
+
+/* DATA */
+label {
+    color: #ffffff;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+#date {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: none;
+    width: 100%;
+    max-width: 280px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+/* HORÁRIOS */
+#timesContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+}
+
+#timesContainer button {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+#timesContainer button:hover:not(:disabled) {
+    background: #4338ca;
+}
+
+#timesContainer button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+#timesContainer button:disabled {
+    background: #fca5a5;
+    cursor: not-allowed;
+}
+
+/* MEUS AGENDAMENTOS */
+#myAppointments div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f3f4f6;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* BOTÃO CANCELAR */
+#myAppointments button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#myAppointments button:hover {
+    background: #dc2626;
+}
+
+/* LOGOUT */
+#logoutBtn {
+    margin-top: 30px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    background: #111827;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#logoutBtn:hover {
+    background: #1f2933;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .times,
+    .myAppointments {
+        padding: 20px;
+    }
+
+    #timesContainer {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+}

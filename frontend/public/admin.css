@@ -1,0 +1,101 @@
+/* ===== ADMIN DASHBOARD ===== */
+
+/* TÍTULO */
+#welcomeAdmin {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* LABEL DATA */
+label {
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* CALENDÁRIO INLINE */
+#adminDate {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+}
+
+/* CARD AGENDAMENTOS */
+.allAppointments {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    padding: 25px 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* SUBTÍTULO */
+.allAppointments h3 {
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+/* LISTA DE AGENDAMENTOS */
+#appointmentsContainer div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f3f4f6;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* BOTÃO CANCELAR */
+#appointmentsContainer button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#appointmentsContainer button:hover {
+    background: #dc2626;
+}
+
+/* LOGOUT ADMIN */
+#logoutAdminBtn {
+    margin-top: 30px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    border: none;
+    background: #111827;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#logoutAdminBtn:hover {
+    background: #1f2933;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .allAppointments {
+        padding: 20px;
+    }
+
+    #appointmentsContainer div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

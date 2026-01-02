@@ -1,0 +1,232 @@
+/* RESET */
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* FUNDO */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* TÍTULO */
+h1, h2 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+
+
+/* FORMULÁRIO (CARD FIXO) */
+form {
+    background: #ffffff;
+    padding: 32px 36px;
+    border-radius: 12px;
+    width: 100%;
+    width: 380px;
+    height: 420px;              /* 🔥 ALTURA FIXA */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;    /* centraliza verticalmente */
+    gap: 14px;
+}
+
+
+
+/* INPUTS */
+form input {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* BOTÃO */
+form button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+  
+}
+
+form button:hover {
+    background: #4338ca;
+}
+
+form button:active {
+    transform: scale(0.97);
+}
+
+/* TEXTO INFERIOR */
+p {
+    margin-top: 18px;
+    color: #e5e7eb;
+    font-size: 14px;
+}
+
+/* LINK */
+p a {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVO */
+@media (max-width: 420px) {
+    form {
+        padding: 26px 22px;
+    }
+}
+
+
+/* ===== ADMIN DASHBOARD ===== */
+
+/* TÍTULO */
+#welcomeAdmin {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* LABEL DATA */
+label {
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* CALENDÁRIO INLINE */
+#adminDate {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+}
+
+/* CARD AGENDAMENTOS */
+.allAppointments {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    padding: 25px 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    margin-top: 50px;
+}
+
+/* SUBTÍTULO */
+.allAppointments h3 {
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+/* LISTA DE AGENDAMENTOS */
+#appointmentsContainer div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f3f4f6;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* BOTÃO CANCELAR */
+#appointmentsContainer button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#appointmentsContainer button:hover {
+    background: #dc2626;
+}
+
+/* LOGOUT ADMIN */
+#logoutAdminBtn {
+    margin-top: 30px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    border: none;
+    background: #111827;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#logoutAdminBtn:hover {
+    background: #1f2933;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .allAppointments {
+        padding: 20px;
+    }
+
+    #appointmentsContainer div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+
+/* Nome da empresa no topo como link */
+#companyName {
+    display: block;
+    text-align: center;       /* centraliza horizontalmente */
+    font-size: 40px;          /* tamanho do texto */
+    font-weight: bold;
+    color: black;          /* cor do texto */
+    text-decoration: none;    /* remove sublinhado */
+    margin: 50px 0 30px 0;    /* espaço acima e abaixo */
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+#companyName:hover {
+    color: rgb(82, 182, 228); /* muda a cor quando passa o mouse */
+}
