@@ -1,40 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Welcome to My Scheduler</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<h1 id="welcomeMessage">Bella Nails Studio</h1>
-<p1> Manicure and Pedicure</p1>
-<p>Schedule your appointments easily and quickly. Login or register to get started!</p>
-
-<div id="actionButtons">
-  <button onclick="window.location.href='signIn.html'">Sign In</button>
-  <button onclick="window.location.href='signUp.html'">Sign Up</button>
-  <button onclick="window.location.href='admin-signIn.html'">Admin Sign In</button>
-</div>
-
-<script>
-  const loggedUser = JSON.parse(localStorage.getItem("loggedInUser"));
-  const welcomeMessage = document.getElementById("welcomeMessage");
-  const actionButtons = document.getElementById("actionButtons");
-
-  if(loggedUser) {
-      welcomeMessage.textContent = `Welcome, ${loggedUser.name}!`;
-      actionButtons.innerHTML = `
-          <button onclick="window.location.href='schedule.html'">Go to Schedule</button>
-          <button id="logoutBtn">Logout</button>
-      `;
-      const logoutBtn = document.getElementById("logoutBtn");
-      logoutBtn.addEventListener("click", () => {
-          localStorage.removeItem("loggedInUser");
-          window.location.reload();
-      });
-  }
-</script>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bella Nails Studio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- ESSENCIAL para React -->
+  </body>
 </html>
