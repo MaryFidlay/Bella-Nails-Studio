@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/flatpickr.min.css";
-// import "../styles/schedule.css";
-import "../styles/style.css"
+import "../styles/style.css";
+
+// Horários disponíveis para agendamento
 const availableTimes = [
   "08:00",
   "09:00",
@@ -19,27 +20,53 @@ function Schedule() {
   const navigate = useNavigate();
 
   const [loggedUser, setLoggedUser] = useState(null);
-  const [appointments, setAppointments] = useState({});
+  const [appointments, setAppointments] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
   const [userAppointments, setUserAppointments] = useState([]);
 
-  // 🔐 Verifica login
+  // 🔐 Verifica login e carrega agendamentos ao iniciar
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("loggedInUser"));
-
     if (!user) {
       alert("You must be logged in to schedule!");
-      navigate("/signIn"); // ✅ rota correta
+      navigate("/signIn"); // Rota de login
       return;
     }
 
     setLoggedUser(user);
-
-    const storedAppointments = JSON.parse(
-      localStorage.getItem("appointments") || "{}"
-    );
-    setAppointments(storedAppointments);
+    fetchAppointments(user);
   }, [navigate]);
+
+  // 📅 Função para buscar os agendamentos do backend
+  const fetchAppointments = async () => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      alert("You must be logged in!");
+      navigate("/signIn");
+      return;
+    }
+
+    try {
+      const response = await fetch("http://localhost:5001/api/appointments", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (!response.ok) throw new Error("Failed to fetch appointments");
+
+      const data = await response.json();
+
+      // Verifica se a resposta é um array, caso contrário, retorna um array vazio
+      if (Array.isArray(data)) {
+        setAppointments(data); // Salva agendamentos no estado
+      } else {
+        setAppointments([]); // Caso não seja um array, define como array vazio
+        alert("No appointments found or invalid response format");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error fetching appointments");
+    }
+  };
 
   // 📅 Atualiza lista de agendamentos do usuário
   useEffect(() => {
@@ -47,59 +74,83 @@ function Schedule() {
 
     const myAppointments = [];
 
-    for (const date in appointments) {
-      appointments[date].forEach((a) => {
-        if (a.user === loggedUser.name) {
-          myAppointments.push({ date, time: a.time });
+    // Verifique se appointments é realmente um array antes de iterar
+    if (Array.isArray(appointments)) {
+      appointments.forEach((appointment) => {
+        if (appointment.user === loggedUser.name) {
+          myAppointments.push({
+            date: appointment.date,
+            time: appointment.time,
+          });
         }
       });
-    }
 
-    setUserAppointments(myAppointments);
+      setUserAppointments(myAppointments); // Atualiza os agendamentos do usuário
+    }
   }, [appointments, loggedUser]);
 
-  const handleLogout = () => {
-    localStorage.removeItem("loggedInUser");
-    navigate("/");
-  };
-
-  const saveAppointment = (date, time) => {
+  // 📅 Função para salvar agendamento
+  const saveAppointment = async (date, time) => {
     if (!loggedUser || !date) return;
 
-    const updated = { ...appointments };
+    const token = localStorage.getItem("token");
+    if (!token) return;
+    console.log("Sending appointment data: ", { date, time });
 
-    if (!updated[date]) updated[date] = [];
+    try {
+      const response = await fetch("http://localhost:5001/api/appointments", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ date, time }),
+      });
 
-    updated[date].push({ user: loggedUser.name, time });
+      if (!response.ok) throw new Error("Failed to save appointment");
 
-    localStorage.setItem("appointments", JSON.stringify(updated));
-    setAppointments(updated);
-
-    alert(`✅ Appointment confirmed on ${date} at ${time}`);
+      const updatedAppointments = await response.json();
+      setAppointments(updatedAppointments); // Atualiza a lista de agendamentos
+      alert(`✅ Appointment confirmed on ${date} at ${time}`);
+    } catch (err) {
+      console.error(err);
+      alert("Error saving appointment");
+    }
   };
 
-  const cancelAppointment = (date, time) => {
+  // 📅 Função para cancelar agendamento
+  const cancelAppointment = async (date, time) => {
     if (!loggedUser) return;
 
-    const updated = { ...appointments };
+    const token = localStorage.getItem("token");
+    if (!token) return;
 
-    if (!updated[date]) return;
+    try {
+      const response = await fetch("http://localhost:5001/api/appointments", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ date, time }),
+      });
 
-    updated[date] = updated[date].filter(
-      (a) => !(a.user === loggedUser.name && a.time === time)
-    );
+      if (!response.ok) throw new Error("Failed to cancel appointment");
 
-    if (updated[date].length === 0) delete updated[date];
-
-    localStorage.setItem("appointments", JSON.stringify(updated));
-    setAppointments(updated);
-
-    alert(`❌ Appointment cancelled on ${date} at ${time}`);
+      const updatedAppointments = await response.json();
+      setAppointments(updatedAppointments); // Atualiza a lista de agendamentos
+      alert(`❌ Appointment cancelled on ${date} at ${time}`);
+    } catch (err) {
+      console.error(err);
+      alert("Error cancelling appointment");
+    }
   };
 
+  // 📅 Retorna horários disponíveis para o dia selecionado
   const timesForSelectedDate = () => {
-    const bookedTimes =
-      appointments[selectedDate]?.map((a) => a.time) || [];
+    const bookedTimes = appointments
+      .filter((appointment) => appointment.date === selectedDate)
+      .map((appointment) => appointment.time);
 
     return availableTimes.map((time) => ({
       time,
@@ -107,10 +158,19 @@ function Schedule() {
     }));
   };
 
+  // 🔑 Função de logout
+  const handleLogout = () => {
+    localStorage.removeItem("loggedInUser");
+    localStorage.removeItem("token");
+    navigate("/"); // Redireciona para a página inicial
+  };
+
   return (
     <div className="schedule-container">
       {loggedUser && (
-        <h1 className="welcome" id="welcome">Welcome, {loggedUser.name}!</h1>
+        <h1 className="welcome" id="welcome">
+          Welcome, {loggedUser.name}!
+        </h1>
       )}
 
       <label htmlFor="date">Select a date:</label>
@@ -130,15 +190,28 @@ function Schedule() {
         <div id="timesContainer">
           {selectedDate ? (
             timesForSelectedDate().map((t) => (
+              //   <button
+              //     key={t.time}
+              //     disabled={t.booked}
+              //     style={t.booked ? { backgroundColor: "#ff9999" } : {}}
+              //     onClick={() => saveAppointment(selectedDate, t.time)}
+
+              //   >
+              //     {t.time} {t.booked ? "(booked)" : ""}
+              //   </button>
+
               <button
                 key={t.time}
                 disabled={t.booked}
-                style={
-                  t.booked ? { backgroundColor: "#ff9999" } : {}
-                }
-                onClick={() =>
-                  saveAppointment(selectedDate, t.time)
-                }
+                style={t.booked ? { backgroundColor: "#ff9999" } : {}}
+                onClick={() => {
+                  console.log(
+                    "Calling saveAppointment with:",
+                    selectedDate,
+                    t.time
+                  ); // Verifica os valores antes de chamar
+                  saveAppointment(selectedDate, t.time);
+                }}
               >
                 {t.time} {t.booked ? "(booked)" : ""}
               </button>
@@ -159,11 +232,7 @@ function Schedule() {
             userAppointments.map((a) => (
               <div key={`${a.date}-${a.time}`}>
                 {a.date} at {a.time}{" "}
-                <button
-                  onClick={() =>
-                    cancelAppointment(a.date, a.time)
-                  }
-                >
+                <button onClick={() => cancelAppointment(a.date, a.time)}>
                   Cancel
                 </button>
               </div>

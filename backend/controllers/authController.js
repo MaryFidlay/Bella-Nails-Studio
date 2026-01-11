@@ -1,43 +1,69 @@
-const User = require('../models/User');
-const Company = require('../models/Company');
-const jwt = require('jsonwebtoken');
-const bcrypt = require('bcrypt');
+const User = require("../models/User");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
-const SECRET = 'my_secret_key';
+// exports.register = async (req, res, next) => {
+//   console.log("BODY RECEBIDO:", req.body); // << Adicione isto
+//     try {
+//         const { name, email, phone, password } = req.body;
 
-// Helper: generate JWT token
-const generateToken = (id, role) => jwt.sign({ id, role }, SECRET, { expiresIn: '1d' });
+//         const existingUser = await User.findOne({ email });
+//         if (existingUser) return res.status(400).json({ message: 'Email already registered!' });
 
-const registerUser = async (req, res) => {
-  const { name, email, password } = req.body;
-  const hash = await bcrypt.hash(password, 10);
-  const user = await User.create({ name, email, password: hash });
-  res.json({ token: generateToken(user._id, 'user') });
+//         const hashedPassword = await bcrypt.hash(password, 10);
+//         const user = new User({ name, email, phone, password: hashedPassword });
+//         await user.save();
+
+//         res.status(201).json({ message: 'Registration successful!' });
+//     } catch (err) {
+//         next(err);
+//     }
+// };
+
+//
+
+exports.register = async (req, res, next) => {
+  console.log("✅ /register endpoint hit"); // log que endpoint foi chamado
+  console.log("Body received:", req.body); // log do que chegou
+
+  try {
+    const { name, email, phone, password } = req.body;
+
+    const existingUser = await User.findOne({ email });
+    if (existingUser)
+      return res.status(400).json({ message: "Email already registered!" });
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = new User({ name, email, phone, password: hashedPassword });
+    await user.save();
+
+    console.log("User saved successfully"); // log do sucesso
+    res.status(201).json({ message: "Registration successful!" });
+  } catch (err) {
+    console.error("Registration error:", err); // log de erro
+    next(err);
+  }
 };
 
-const registerCompany = async (req, res) => {
-  const { name, email, password } = req.body;
-  const hash = await bcrypt.hash(password, 10);
-  const company = await company.create({ name, email, password: hash });
-  res.json({ token: generateToken(company._id, 'company') });
-};
+exports.login = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
 
-const loginUser = async (req, res) => {
-  const { email, password } = req.body;
-  const user = await User.findOne({ email });
-  if (!user) return res.status(400).send('User not found');
-  const match = await bcrypt.compare(password, user.password);
-  if (!match) return res.status(400).send('Invalid password');
-  res.json({ token: generateToken(user._id, 'user') });
-};
+    const user = await User.findOne({ email });
+    if (!user)
+      return res.status(400).json({ message: "Invalid email or password!" });
 
-const loginCompany = async (req, res) => {
-  const { email, password } = req.body;
-  const company = await company.findOne({ email });
-  if (!company) return res.status(400).send('Company not found');
-  const match = await bcrypt.compare(password, company.password);
-  if (!match) return res.status(400).send('Invalid password');
-  res.json({ token: generateToken(company._id, 'company') });
-};
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch)
+      return res.status(400).json({ message: "Invalid email or password!" });
 
-module.exports = { registerUser, registerCompany, loginUser, loginCompany };
+    const token = jwt.sign(
+      { id: user._id, name: user.name },
+      process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    );
+    res.json({ token, name: user.name, email: user.email });
+  } catch (err) {
+    next(err);
+  }
+};
